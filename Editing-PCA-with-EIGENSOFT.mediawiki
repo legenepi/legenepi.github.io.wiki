@@ -1,0 +1,151 @@
+[[Category:Software]]
+
+=Overview=
+We use the ''smartpca'' program from the [https://github.com/DReichLab/EIG/ EIGENSOFT] package.
+
+We project the samples for whom we want ancestry information onto principal components derived from a set of HapMap or 1000 genomes diverse populations (containing at least the 3 main "vertices" of genetic ancestry i.e. Europeans, Chinese and Africans).
+
+In this way:
+
+# The SNP loadings are calculated from the HapMap or 1000 genomes reference populations genotypes.
+# The principal component scores (i.e. the PCs we plot) for each study sample are derived by applying the SNP loadings derived above to each sample's genotype data.
+
+
+* The PCs we derive are independent of which set of our study samples we include in the PCA calculation and hence doesn't need to be repeated if we add or remove samples.
+* This method is much faster than using the whole study sample to derive the SNP loadings.
+* This may be insensitive to small-scale ancestry differences but we are usually only interested in broad ancestry variation and this is the approach used by UK Biobank.
+
+
+A brief overview of the procedure is:
+
+# Select a common set of quality controlled, LD-pruned SNPs in both our reference and study samples.
+# Merge the reference and study genotypes and run ''smartpca'' specifying that only the reference samples should be used for the SNP loadings.
+
+=Preparing the genotype data=
+
+<ol>
+<li>Subset autosomes; remove MAF <1%, HWE P <10<sup>-6</sup> or >5% missing SNPs; remove SNPs in complex LD HLA regions
+<pre>
+  plink --bfile mydata --autosome --maf 0.01 --geno 0.05 --hwe 1e-6 --exclude excluded_regions_HLA_inv.txt --make-bed --out mydata_QC
+</pre>
+The HLA regions file ''excluded_regions_HLA_inv.txt'' can be found in ''/data/gen1/reference/EIGENSOFT/''
+</li>
+<li>Select a subset of SNPs in low-LD
+<pre>
+  plink --bfile mydata_QC --indep-pairwise 50 5 0.2 --out mydata_QC_indep
+  plink --bfile mydata_QC --extract mydata_QC_indep.prune.in --make-bed --out mydata_QC_pruned
+</pre>
+</li>
+<li>Merge your data with the reference population data at common SNPs
+<pre>
+  plink --bfile mydata_QC_pruned --extract hapmap3_unrelated_noATCG_flipped_QC.bim --make-bed --out mydata_common
+  plink --bfile hapmap3_unrelated_noATCG_flipped_QC --extract mydata_common.bim --make-bed --out hapmap3_common
+  plink --bfile mydata_common --bmerge hapmap3_common --make-bed --out mydata_hapmap3_PCA
+</pre>
+The HapMap genotypes file can be found in ''/data/gen1/reference/EIGENSOFT/''
+
+Flip any strand mismatches if plink fails to merge first time then repeat the merge 
+<pre>
+  plink --bfile mydata_common --flip mydata_hapmap3_PCA-merge.missnp --make-bed --out mydata_common_flipped
+  plink --bfile mydata_common_flipped --bmerge hapmap3_common --make-bed --out mydata_hapmap3_PCA
+</pre>
+</li>
+</ol>
+=Running smartpca=
+
+<ol>
+<li>smartpca requires a .pedind file that has the first 5 columns identical to the .fam file of the genotype data prepared above but with the 6th column set to the population instead of the phenotype.
+
+You can do this with the awk script below
+<pre>
+NR == FNR {
+    popn[$2] = $7
+    next
+}
+
+{
+    $6 = $2 in popn ? popn[$2] : $1
+    print
+}
+</pre>
+If you save this script as ''makepedind.awk'' then you can create the .pedind file by doing
+<pre>
+  awk -f makepedind.awk draft2_samples_QC+.txt mydata_hapmap3_PCA.fam > mydata_hapmap3_PCA.pedind
+</pre>
+The HapMap population table 'draft2_samples_QC+.txt' can be found in ''/data/gen1/reference/EIGENSOFT/''
+</li>
+<li>You need a file that specifies the populations to use for the SNP loadings, ''poplist.txt'' which should contain the reference populations
+<pre>
+ASW
+CEU
+CHB
+CHD
+GIH
+JPT
+LWK
+MEX
+MKK
+TSI
+YRI
+</pre>
+</li>
+<li>
+smartpca reads its settings from a parameter file, ''mydata_hapmap3_PCA.par'' which should contain
+<pre>
+genotypename:     mydata_hapmap3_PCA.bed
+snpname:          mydata_hapmap3_PCA.bim
+indivname:        mydata_hapmap3_PCA.pedind
+evecoutname:      mydata_hapmap3_PCA.evec
+evaloutname:      mydata_hapmap3_PCA.eval
+snpweightoutname: mydata_hapmap3_PCA.snpweight
+altnormstyle:     NO
+numoutlieriter:   0
+numoutevec:       15
+poplistname:      poplist.txt
+numthreads:       6
+</pre>
+where ''genotypename'', ''snpname'', ''indivname'' & ''poplistname'' are the names of the input files we created so far.
+
+''evecoutname'' - is the PCs output file<br>
+''evaloutname'' - the eigenvalues output file (not used)<br>
+''snpweightoutname'' - SNP weights output file (not used)<br>
+''altnormstyle'' - Affects very subtle details in normalization formula. Default is YES (normalization formulas of Patterson et al. 2006) To match EIGENSTRAT (normalization formulas of Price et al. 2006), set to NO.<br>
+''numoutevec'' - the number of PCs to output
+''numoutlieriter'' - Number of outlier iterations. Set to 0 as we don't want to remove any outlying samples yet.<br>
+''numthreads'' - Number of cores to run in parallel on - not critical as it is very fast anyway.
+</li>
+<li>
+Run smartpca and save the output log to ''mydata_hapmap3_PCA.pca''
+<pre>
+./smartpca -p mydata_hapmap3_PCA.par | tee mydata_hapmap3_PCA.pca
+</pre>
+</li>
+</ol>
+
+=Processing the output=
+The output .evec file is in a weird format with the eigenvalues as the column names so I transform it with the following awk code
+<pre>
+NR == 1 {
+    print "Fam", "ID", "PC1", "PC2", "PC3", "PC4", "PC5", "PC6", "PC7", "PC8", "PC9", "PC10", "PC11", "PC12", "PC13", "PC14", "PC15", "POP"
+}
+
+NR > 1 {
+    sub(":", " ", $1)
+    print
+}
+</pre>
+which if saved as ''formatevec.awk'' can be used thus
+<pre>
+awk -f formatevec.awk mydata_hapmap3_PCA.evec > mydata_evec.txt
+</pre>
+that you can then load into R and plot
+<pre>
+library(tidyverse)
+evec <- read_delim("mydata_evec.txt", " ")
+ggplot(evec, aes(x=PC1, y=PC2, colour=POP)) + geom_point()
+</pre>
+to obtain something like the plot below
+
+[[File:pca.png]]
+
+I suggest tweaking the colours so you can see where your data lies in relation to the HapMap populations
