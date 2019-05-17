@@ -1,0 +1,158 @@
+Editing Meetings 2019
+Mathematical formula (LaTeX)
+
+[[Category:Meetings]]
+
+'''Please remember that after we’ve agreed an abstract internally we should allow 2-3 weeks to gain collaborator approval for abstracts before deadlines, possibly longer if it is the holiday season. NB except those involving industry partners where we should allow 28 days. UK Biobank ask for minimum 14 days.'''
+
+
+{| class="wikitable"
+|-
+! scope="col"| Meeting
+! scope="col"| Date
+! scope="col"| Location
+! scope="col"| Abstract deadline
+! scope="col"| Who's attending
+! scope="col"| Link
+|- 
+| North England Genetic Epidemiology Group (NEGEG) meeting
+| Next meeting: 26th June
+| Lancaster University
+| N/A
+| 
+| Subscribe to their mailing list
+|- 
+| South England Genetic Epidemiology Group (SEGEG) meeting
+| Next meeting: 24th May
+| Watershed Cinema, Bristol 
+| N/A
+| 
+| Subscribe to their mailing list
+|-
+| Prediction & Causal Pathways Towards Disease – What Can Molecular Markers Tell Us?
+| 12th Mar 2019
+| Engine Shed, Bristol
+| 28th Dec 2018
+| 
+| https://www.meg-uk.org/bristol2019
+|- 
+| Midlands Academy of Medical Sciences Research Festival 2019
+| 27th Mar 2019
+| Edgbaston Park Hotel and Conference Centre, Birmingham
+| N/A
+| 
+| https://www2.le.ac.uk/colleges/medbiopsych/research/academy-of-medical-sciences-research-festival
+|-
+| Remaining resilient in research (Ac Med Sci careers event)
+| 11th Apr 2019
+| Birmingham (TBC)
+| N/A
+| 
+| https://acmedsci.ac.uk/grants-and-schemes/events/careerdevelopmentevents
+|-
+| Personal Genomes: Accessing, Sharing and Interpretation
+| 11th - 12th Apr 2019
+| Wellcome Genome Campus, Hinxton
+| 25th Feb
+| 
+| https://coursesandconferences.wellcomegenomecampus.org/our-events/personalgenomes2019/
+|-
+| American Thoracic Society (ATS)
+| 17th - 22nd May 2019
+| Dallas, Texas
+| Now closed
+| 
+| http://conference.thoracic.org/
+|-
+| Annual Leicester/Nottingham Joint Respiratory Research Day
+| 29th May 2019
+| Jubilee Conference Centre, Nottingham
+| 24th Apr
+| 
+| Dept. email
+|-
+| Health Data Science
+| 11th - 12th Jun 2019
+| Wellcome Genome Campus, Hinxton
+| 16th Apr
+| 
+| https://coursesandconferences.wellcomegenomecampus.org/our-events/healthdata2019/
+|-
+| British Thoracic Society (BTS) Summer Meeting
+| 13th - 14th Jun 2019
+| Manchester
+| 31st Mar
+| 
+| https://www.brit-thoracic.org.uk/bts-learning-hub/bts-summer-and-winter-meetings/summer-meeting-2019/
+|-
+| European Society of Human Genetics (ESHG)
+| 15th - 18th Jun 2019
+| Gothenberg, Sweden
+| Now closed
+| 
+| https://2019.eshg.org/
+|-
+| UK Biobank Scientific Conference
+| 19th June 2019
+| QEII Conference Centre in London
+| 29th April
+|
+| https://imaging.ukbiobank.ac.uk/assets/Uploads/email/2019/index.html
+|-
+| Advances in Genome Biology and Technology (AGBT) - Precision Health meeting
+| 5th - 7th Sep 2019
+| La Jolla, California
+| 
+|
+| https://www.agbt.org/precision-health-meeting/
+|-
+| Human Genetics and Genomics Gordon Research Conference
+| 7th - 12th July 2019
+| Waterville Valley, New Hampshire
+| N/A
+| N/A
+| https://www.grc.org/human-genetics-and-genomics-conference/2019/
+|-
+| PCRS-UK Annual Conference
+| 19th - 21st Sep 2019
+| Telford International Centre
+| 30th Jun
+|
+| https://www.pcrs-uk.org/annual-conference
+|-
+| European Respiratory Society (ERS)
+| 28th Sep - 2nd Oct 2019
+| Madrid, Spain
+| 21st Feb
+| 
+| https://erscongress.org/
+|-
+| International Genetic Epidemiology Society (IGES)
+| 12th - 14th Oct 2019
+| Houston, Texas
+| 27th May
+|
+| http://www.geneticepi.org/iges-2019/
+|-
+| American Society of Human Genetics (ASHG)
+| 15th - 19th Oct 2019
+| Houston, Texas
+| open mid-April, deadline 6th Jun
+| 
+| http://www.ashg.org/2019meeting/
+
+|-
+| British Thoracic Society (BTS) Winter meeting
+| 4th - 6th Dec 2019
+| QEII Centre, London
+| 15th July
+|
+| https://www.brit-thoracic.org.uk/bts-learning-hub/bts-summer-and-winter-meetings/winter-meeting-2019/
+|-
+| Target Validation using Genomics and Informatics
+| 8 - 10 Dec 2019
+| EMBL Heidelberg, Germany
+| 15th Sep
+| 
+| https://www.embl.de/training/events/2019/TAR19-01/
+|}
